@@ -5,6 +5,8 @@
 
 package app.vercel.ferry.htmlpdf;
 
+import java.io.IOException;
+
 public interface MyHtmlPdf{
-	void toPdf() throws Exception;
+	void toPdf() throws IOException;
 }

@@ -19,6 +19,7 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
 import java.io.ByteArrayOutputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.util.HashMap;
@@ -29,7 +30,7 @@ import java.util.Map;
 public class ThymeleafHtmlPdf implements MyHtmlPdf{
 
 	@Override
-	public void toPdf() throws Exception{
+	public void toPdf() throws IOException{
 		float widthCm = 21.59F;
 		float widthDpi = cmToDpi(widthCm);
 		float heightCm = 13.97F;
@@ -88,7 +89,7 @@ public class ThymeleafHtmlPdf implements MyHtmlPdf{
 		return templateResolver;
 	}
 
-	public void writePdfFile(String html, float widthDpi, float heightDpi) throws Exception{
+	public void writePdfFile(String html, float widthDpi, float heightDpi) throws IOException{
 		PageSize pageSize = new PageSize(widthDpi, heightDpi);
 		byte[] bytes = buildPdfContentBytes(html, pageSize);
 		try(OutputStream out = new FileOutputStream("inv.pdf", false)){
@@ -98,7 +99,7 @@ public class ThymeleafHtmlPdf implements MyHtmlPdf{
 		}
 	}
 
-	public byte[] buildPdfContentBytes(String html, PageSize pageSize) throws Exception{
+	public byte[] buildPdfContentBytes(String html, PageSize pageSize) throws IOException{
 		try(
 				ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
 				PdfWriter writer = new PdfWriter(byteArrayOutputStream, new WriterProperties());
